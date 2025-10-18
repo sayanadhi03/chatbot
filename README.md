@@ -1,70 +1,145 @@
-# Getting Started with Create React App
+# AI ChatBot
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+An intelligent chatbot application built with React and powered by Google's Gemini AI. This full-stack application features a modern chat interface with real-time messaging capabilities.
+
+## Features
+
+- 🤖 **AI-Powered Conversations**: Uses Google's Gemini 2.0 Flash model for intelligent responses
+- 💬 **Real-time Chat Interface**: Smooth, responsive chat experience
+- 🎨 **Modern UI**: Clean and intuitive chat interface with loading indicators
+- 🔄 **Session Management**: Maintains chat history during your session
+- 📱 **Responsive Design**: Works seamlessly on desktop and mobile devices
+
+## Tech Stack
+
+- **Frontend**: React 18, CSS3
+- **Backend**: Node.js, Express.js
+- **AI**: Google Gemini AI
+- **Additional**: CORS, dotenv for environment management
+
+## Prerequisites
+
+Before running this application, make sure you have:
+
+- Node.js (v14 or higher)
+- npm or yarn package manager
+- Google Gemini API key
+
+## Setup Instructions
+
+1. **Clone the repository**
+   ```bash
+   git clone <your-repository-url>
+   cd chatbot
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Environment Configuration**
+   
+   Create a `.env` file in the root directory and add your Google Gemini API key:
+   ```env
+   GEMINI_API_KEY=your_gemini_api_key_here
+   ```
+   
+   To get a Gemini API key:
+   - Visit [Google AI Studio](https://makersuite.google.com/app/apikey)
+   - Create a new API key
+   - Copy the key to your `.env` file
+
+4. **Start the application**
+   
+   **Development mode (recommended):**
+   ```bash
+   npm run dev
+   ```
+   This runs both the React frontend and Express backend concurrently.
+   
+   **Or run them separately:**
+   ```bash
+   # Terminal 1 - Start the backend server
+   npm run server
+   
+   # Terminal 2 - Start the React app
+   npm start
+   ```
+
+5. **Access the application**
+   
+   Open [http://localhost:3000](http://localhost:3000) in your browser to start chatting!
 
 ## Available Scripts
 
-In the project directory, you can run:
+### `npm run dev`
+Runs both the backend server and React app concurrently in development mode.
 
 ### `npm start`
+Runs only the React app in development mode on [http://localhost:3000](http://localhost:3000).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### `npm run server`
+Runs only the Express backend server on port 5000.
 
 ### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Launches the test runner in interactive watch mode.
 
 ### `npm run build`
+Builds the React app for production to the `build` folder.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Project Structure
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+chatbot/
+├── public/                 # Static files
+├── src/
+│   ├── components/        # React components
+│   │   ├── ChatMessage.js # Individual chat message component
+│   │   └── LoadingDots.js # Loading indicator component
+│   ├── api/
+│   │   └── chatService.js # API service for backend communication
+│   ├── App.js            # Main React application
+│   ├── App.css           # Application styles
+│   └── index.js          # React entry point
+├── server.js             # Express backend server
+├── package.json          # Dependencies and scripts
+└── README.md            # This file
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## How It Works
 
-### `npm run eject`
+1. **Frontend**: React-based chat interface where users can type messages
+2. **Backend**: Express server that receives messages and forwards them to Google Gemini AI
+3. **AI Integration**: Google Gemini processes the messages and returns intelligent responses
+4. **Real-time Updates**: The chat interface updates in real-time with AI responses
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Customization
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- **Styling**: Modify `src/App.css` to customize the chat interface appearance
+- **AI Model**: Change the Gemini model in `server.js` (currently using "gemini-2.0-flash")
+- **Chat History**: Currently stored in memory - can be extended to use a database for persistence
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Troubleshooting
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+**Common Issues:**
 
-## Learn More
+1. **API Key Error**: Make sure your `.env` file contains a valid `GEMINI_API_KEY`
+2. **Port Conflicts**: If port 3000 or 5000 are in use, the app will prompt to use different ports
+3. **Dependencies**: Run `npm install` if you encounter module-related errors
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Contributing
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-### Code Splitting
+## License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+This project is open source and available under the [MIT License](LICENSE).
 
-### Analyzing the Bundle Size
+## Support
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+If you encounter any issues or have questions, please feel free to open an issue in the repository.
